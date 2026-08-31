@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Same guard as index.html: keeps Back/Forward navigation from
+     landing mid-scroll instead of at the top. Keep this in any new
+     event page built from this template. -->
+<script>if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slamizik — Concours de Slam | Culture Events Music &amp; Production</title>
+<meta name="description" content="SLAMIZIK – Concours de Slam: young artists from Mauritius and Rodrigues bring their words to life through slam poetry and classical music.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/logo/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/logo/favicon-180.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV (logo only, links back home) ============ -->
+<header class="event-detail-nav">
+  <a href="../index.html" class="event-detail-logo">
+    <img src="../assets/logo/logo-white.png" alt="Culture Events Music and Production">
+  </a>
+</header>
+
+<!-- ============ EVENT HERO: poster stays fixed/static; the black
+     detail panel below scrolls up over it at normal speed, covering
+     it like a curtain ============ -->
+<div class="event-hero-fixed">
+  <img src="../assets/events/slamizik-main.jpg" alt="Slamizik — Concours de Slam">
+</div>
+<div class="event-hero-spacer"></div>
+
+<!-- ============ EVENT DETAIL ============ -->
+<main class="event-detail">
+  <div class="event-detail-bg"></div>
+  <div class="event-detail-bg-overlay"></div>
+  <div class="event-detail-inner">
+    <h1 class="event-detail-title">SLAMIZIK - CONCOURS DE SLAM</h1>
+    <h2 class="event-detail-sub">Where Words Meet Music</h2>
+
+    <div class="event-detail-body">
+      <p>SLAMIZIK – Concours de Slam invites young artists from Mauritius and Rodrigues to bring their words to life through a unique encounter between slam poetry and European classical music.</p>
+      <p>A celebration of expression, creativity, and artistic discovery, the competition challenges participants to write and perform an original slam inspired by a classical composition.</p>
+      <p>Presented by the Delegation of the European Union in Mauritius in collaboration with Culture Events &amp; Production, SLAMIZIK creates a space where voices resonate, stories are shared, and new artistic horizons emerge.</p>
+      <p class="event-detail-meta">Stay tuned for the next stages of the competition.</p>
+    </div>
+
+    <a href="https://forms.gle/iYe5bybhT5Hyr4ZD6" target="_blank" rel="noopener" class="hero-cta event-detail-cta">Register Now</a>
+  </div>
+</main>
+
+<!-- ============ FOOTER / CONTACT (same as home page, all event pages keep this) ============ -->
+<footer id="contact">
+  <div class="footer-top">
+    <h2>Let's create<br>something together.</h2>
+    <a href="mailto:cultureeventsprod@gmail.com" class="footer-cta">cultureeventsprod@gmail.com</a>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-col">
+      <span class="footer-label">Contact</span>
+      <a href="tel:57244549">5724 4549</a>
+      <a href="mailto:cultureeventsprod@gmail.com">cultureeventsprod@gmail.com</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">Sections</span>
+      <a href="../index.html#events">Upcoming Events</a>
+      <a href="../index.html#portfolio">Events</a>
+      <a href="../index.html#shop">Shop</a>
+      <a href="../index.html#venue">Venue</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">Social</span>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <span>© <span id="year"></span> Culture Events Music &amp; Production</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../js/event-detail.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Belt-and-braces alongside the scrollRestoration guard in <head>:
+  // force back to the top on bfcache-restored or history-navigated
+  // page shows, same as the homepage.
+  window.addEventListener('pageshow', (e) => {
+    if(e.persisted){
+      location.reload();
+      return;
+    }
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>

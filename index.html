@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Must run before the browser gets a chance to auto-restore scroll
+     position on Back/Forward navigation — otherwise returning here
+     from another page (e.g. an event page) lands mid-scroll instead
+     of at the top, out of sync with the hero/logo animation's state. -->
+<script>if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Culture Events Music &amp; Production</title>
 <meta name="description" content="Culture Events Music and Production — event organisation, live production and artist collaborations.">
@@ -9,9 +14,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,9 +29,9 @@
 <header id="site-nav">
   <span id="logo-target" class="logo-target" aria-hidden="true"></span>
   <nav class="nav-links">
-    <a href="#events">Events</a>
-    <a href="#portfolio">Past Events</a>
-    <a href="#artists">Artists</a>
+    <a href="#events">Upcoming Events</a>
+    <a href="#portfolio">Events</a>
+    <a href="#shop">Shop</a>
     <a href="#venue">Venue</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -40,20 +42,42 @@
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <video id="hero-video" autoplay muted loop playsinline poster="assets/hero/hero-poster.jpg">
-    <source src="assets/hero/hero-video.mp4" type="video/mp4">
-  </video>
+  <!-- Video + 8 photos share ONE 3x3 grid (croki layout) — the video is
+       just the center cell. At rest the whole grid is scaled up 3x,
+       centered on that cell, so only the video shows (full-bleed, same
+       as before). On scroll it zooms out partway ONLY — it never zooms
+       back in — settling into a state where slivers of the 8 photos show
+       around the edges. Because every cell (video included) is a tile of
+       the same grid, they're always exactly the same size and touch
+       edge-to-edge automatically, at any zoom level. -->
+  <div class="hero-mosaic" id="hero-mosaic">
+    <div class="hero-mosaic-grid" id="hero-mosaic-grid">
+      <div class="mosaic-cell" style="grid-area:tl;"><img src="assets/hero/grid/grid-1.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:t;"><img src="assets/hero/grid/grid-2.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:tr;"><img src="assets/hero/grid/grid-3.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:l;"><img src="assets/hero/grid/grid-4.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:c;">
+        <video id="hero-video" autoplay muted loop playsinline poster="assets/hero/hero-poster.jpg">
+          <source src="assets/hero/hero-video.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="mosaic-cell" style="grid-area:r;"><img src="assets/hero/grid/grid-5.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:bl;"><img src="assets/hero/grid/grid-6.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:b;"><img src="assets/hero/grid/grid-7.jpg" alt=""></div>
+      <div class="mosaic-cell" style="grid-area:br;"><img src="assets/hero/grid/grid-8.jpg" alt=""></div>
+    </div>
+  </div>
   <div class="hero-overlay"></div>
 
-  <div class="hero-main">
-    <div class="hero-logo-wrap" id="hero-logo-wrap">
-      <img src="assets/logo/logo-white.png" alt="Culture Events Music and Production" id="hero-logo-img">
-    </div>
+  <div class="hero-logo-wrap" id="hero-logo-wrap">
+    <img src="assets/logo/logo-white.png" alt="Culture Events Music and Production" id="hero-logo-img">
+  </div>
 
-    <div class="hero-copy" id="hero-copy">
-      <h2>Home of Live Music &amp; Festivals in Mauritius</h2>
-      <p>Creating memorable moments through concerts, festivals, and live entertainment, Culture Events Music &amp; Production is passionate about bringing world-class experiences to the Mauritian audience.</p>
-    </div>
+  <h4 id="hero-headline" class="hero-headline"><span class="hl-bold">Home</span> of<br>Live Music &amp; Festivals</h4>
+
+  <div class="hero-body-wrap" aria-hidden="true">
+    <h5 id="hero-body">Culture Events Music &amp; Production is a passionate team bringing memorable concerts, festivals, and live experiences to audiences across Mauritius.</h5>
+    <a href="#venue" class="hero-cta" id="hero-cta">About Us</a>
   </div>
 
   <div class="scroll-cue">
@@ -64,10 +88,10 @@
 
 <!-- ============ EVENTS (Ongoing / Upcoming) ============ -->
 <section id="events">
+  <div class="section-bg" data-parallax-bg style="background-image:url('assets/backgrounds/back-upcoming.jpg')"></div>
+  <div class="section-bg-overlay"></div>
   <div class="section-head">
-    <span class="section-index">01</span>
-    <h2>Events</h2>
-    <p>Upcoming shows</p>
+    <h2>Upcoming Events</h2>
   </div>
 
   <div class="events-row">
@@ -75,6 +99,7 @@
     <article class="event-card">
       <div class="event-media">
         <img src="assets/events/underground-rock-festival.jpg" alt="Underground Rock Festival">
+        <a href="event/underground-rock-festival.html" class="event-cta hero-cta">Learn More</a>
       </div>
       <div class="event-info">
         <span class="event-date">01 August</span>
@@ -86,6 +111,7 @@
     <article class="event-card">
       <div class="event-media">
         <img src="assets/events/slamizik.jpg" alt="Slamizik">
+        <a href="event/slamizik.html" class="event-cta hero-cta">Learn More</a>
       </div>
       <div class="event-info">
         <span class="event-date">Coming soon</span>
@@ -97,6 +123,7 @@
     <article class="event-card">
       <div class="event-media">
         <img src="assets/events/dejeuner-en-musique.jpg" alt="Déjeuner en Musique">
+        <a href="event/dejeuner-en-musique.html" class="event-cta hero-cta">Learn More</a>
       </div>
       <div class="event-info">
         <span class="event-date">Every Friday</span>
@@ -110,117 +137,177 @@
 
 <!-- ============ PAST EVENTS / PORTFOLIO ============ -->
 <section id="portfolio">
+  <div class="section-bg" data-parallax-bg style="background-image:url('assets/backgrounds/back-events.jpg')"></div>
+  <div class="section-bg-overlay"></div>
   <div class="section-head">
-    <span class="section-index">02</span>
-    <h2>Past Events</h2>
+    <h2>Events</h2>
     <p>A look back at what we've produced</p>
   </div>
 
   <div class="portfolio-grid">
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-1.jpg" alt="Past event 1">
-      <div class="portfolio-caption"><span>Past Event One</span><small>2025</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/onelive-thumb.jpg" alt="One Live">
+        <img class="hover" src="assets/portfolio/onelive-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>One Live</span></div>
     </a>
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-2.jpg" alt="Past event 2">
-      <div class="portfolio-caption"><span>Past Event Two</span><small>2025</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/urf-thumb.jpg" alt="Underground Rock Festival">
+        <img class="hover" src="assets/portfolio/urf-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>Underground Rock Festival</span></div>
     </a>
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-3.jpg" alt="Past event 3">
-      <div class="portfolio-caption"><span>Past Event Three</span><small>2024</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/maytal-thumb.jpg" alt="Maytal">
+        <img class="hover" src="assets/portfolio/maytal-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>Maytal</span></div>
     </a>
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-4.jpg" alt="Past event 4">
-      <div class="portfolio-caption"><span>Past Event Four</span><small>2024</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/slamizik-thumb.jpg" alt="Slamizik">
+        <img class="hover" src="assets/portfolio/slamizik-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>Slamizik</span></div>
     </a>
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-5.jpg" alt="Past event 5">
-      <div class="portfolio-caption"><span>Past Event Five</span><small>2024</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/dejeuner-en-musique-thumb.jpg" alt="Déjeuner en Musique">
+        <img class="hover" src="assets/portfolio/dejeuner-en-musique-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>Déjeuner en Musique</span></div>
     </a>
     <a href="#" class="portfolio-item">
-      <img src="assets/portfolio/past-6.jpg" alt="Past event 6">
-      <div class="portfolio-caption"><span>Past Event Six</span><small>2023</small></div>
+      <div class="portfolio-media">
+        <img class="thumb" src="assets/portfolio/fetlamizik-thumb.jpg" alt="Fet Lamizik">
+        <img class="hover" src="assets/portfolio/fetlamizik-hover.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="portfolio-caption"><span>Fet Lamizik</span></div>
     </a>
   </div>
 </section>
 
-<!-- ============ ARTISTS (replaces "Featured Rental Equipment") ============ -->
-<section id="artists">
+<!-- ============ SHOP (merch, replaces "Artists") ============ -->
+<section id="shop">
+  <div class="section-bg" data-parallax-bg style="background-image:url('assets/backgrounds/back-shop.jpg')"></div>
+  <div class="section-bg-overlay"></div>
   <div class="section-head">
-    <span class="section-index">03</span>
-    <h2>Artists</h2>
-    <p>Talents we collaborate with</p>
+    <h2>Shop</h2>
+    <p>Limited merch, while stocks last</p>
   </div>
 
-  <div class="artists-row">
+  <div class="merch-row">
 
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-1.jpg" alt="Artist One">
-      <div class="artist-info">
-        <span>Artist One</span>
-        <small>Instagram ↗</small>
+    <a href="#" class="merch-card">
+      <img src="assets/merch/merch_1.jpg" alt="Maytal Tote Bag">
+      <div class="merch-info">
+        <span>Maytal Tote Bag</span>
+        <small>Rs 250</small>
       </div>
     </a>
 
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-2.jpg" alt="Artist Two">
-      <div class="artist-info">
-        <span>Artist Two</span>
-        <small>Instagram ↗</small>
+    <a href="#" class="merch-card">
+      <img src="assets/merch/merch_2.jpg" alt="Maytal Cup">
+      <div class="merch-info">
+        <span>Maytal Cup</span>
+        <small>Rs 100</small>
       </div>
     </a>
 
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-3.jpg" alt="Artist Three">
-      <div class="artist-info">
-        <span>Artist Three</span>
-        <small>Instagram ↗</small>
+    <a href="#" class="merch-card">
+      <img src="assets/merch/merch_3.jpg" alt="Maytal T-Shirt White">
+      <div class="merch-info">
+        <span>Maytal T-Shirt White</span>
+        <small>Rs 600</small>
       </div>
     </a>
 
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-4.jpg" alt="Artist Four">
-      <div class="artist-info">
-        <span>Artist Four</span>
-        <small>Instagram ↗</small>
+    <a href="#" class="merch-card">
+      <img src="assets/merch/merch_4.jpg" alt="Maytal T-Shirt Custom">
+      <div class="merch-info">
+        <span>Maytal T-Shirt Custom</span>
+        <small>Rs 600</small>
       </div>
     </a>
 
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-5.jpg" alt="Artist Five">
-      <div class="artist-info">
-        <span>Artist Five</span>
-        <small>Instagram ↗</small>
-      </div>
-    </a>
-
-    <a href="https://instagram.com/" target="_blank" rel="noopener" class="artist-card">
-      <img src="assets/artists/artist-6.jpg" alt="Artist Six">
-      <div class="artist-info">
-        <span>Artist Six</span>
-        <small>Instagram ↗</small>
+    <a href="#" class="merch-card">
+      <img src="assets/merch/merch_5.jpg" alt="Maytal T-Shirt Red">
+      <div class="merch-info">
+        <span>Maytal T-Shirt Red</span>
+        <small>Rs 600</small>
       </div>
     </a>
 
   </div>
 </section>
 
-<!-- ============ VENUE SPOTLIGHT ============ -->
+<!-- ============ VENUE: black-screen transition into Café du Vieux Conseil ============ -->
 <section id="venue">
-  <div class="venue-media">
-    <img src="assets/venue/venue-main.jpg" alt="Café du Vieux Conseil">
-  </div>
-  <div class="venue-content">
-    <span class="section-index">04</span>
-    <h2>Café du Vieux Conseil</h2>
-    <p class="venue-lede">Our main event spot — where most of our productions come to life.</p>
-    <p>Details about the venue, its atmosphere, capacity, and what makes it the heart of Culture Events Music &amp; Production go here. Replace this text with your own description.</p>
+  <div class="venue-bg" id="venue-bg"></div>
+  <div class="venue-overlay" id="venue-overlay"></div>
 
-    <div class="venue-gallery">
-      <img src="assets/venue/venue-1.jpg" alt="Café du Vieux Conseil interior">
-      <img src="assets/venue/venue-2.jpg" alt="Café du Vieux Conseil event">
-      <img src="assets/venue/venue-3.jpg" alt="Café du Vieux Conseil atmosphere">
+  <div class="venue-blinds" id="venue-blinds" aria-hidden="true">
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+    <span class="blind"></span>
+  </div>
+
+  <h2 class="venue-intro-title" id="venue-intro-title">Our Home.<br>Our Story.</h2>
+
+  <div class="venue-copy" id="venue-copy">
+    <h3 class="venue-headline">Café du Vieux Conseil</h3>
+    <p class="venue-sub">A place where stories, flavours, and music come together.</p>
+
+    <div class="venue-cards" id="venue-cards">
+      <div class="venue-card">
+        <div class="venue-card-media">
+          <img class="thumb" src="assets/venue/resto-thumb.jpg" alt="Restaurant &amp; Bar">
+          <img class="hover" src="assets/venue/resto-hover.jpg" alt="" aria-hidden="true">
+        </div>
+        <div class="venue-card-caption">
+          <span class="label">Restaurant &amp; Bar</span>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-card-media">
+          <img class="thumb" src="assets/venue/vinyl-thumb.jpg" alt="Vinyl Club">
+          <img class="hover" src="assets/venue/vinyl-hover.jpg" alt="" aria-hidden="true">
+        </div>
+        <div class="venue-card-caption">
+          <span class="label">Vinyl Club</span>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-card-media">
+          <img class="thumb" src="assets/venue/conf-thumb.jpg" alt="Conference">
+          <img class="hover" src="assets/venue/conf-hover.jpg" alt="" aria-hidden="true">
+        </div>
+        <div class="venue-card-caption">
+          <span class="label">Conference</span>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-card-media">
+          <img class="thumb" src="assets/venue/expo-thumb.jpg" alt="Expo">
+          <img class="hover" src="assets/venue/expo-hover.jpg" alt="" aria-hidden="true">
+        </div>
+        <div class="venue-card-caption">
+          <span class="label">Expo</span>
+        </div>
+      </div>
     </div>
+
+    <a href="#contact" class="hero-cta" id="venue-cta">Plan Your Event</a>
   </div>
 </section>
 
@@ -239,9 +326,9 @@
     </div>
     <div class="footer-col">
       <span class="footer-label">Sections</span>
-      <a href="#events">Events</a>
-      <a href="#portfolio">Past Events</a>
-      <a href="#artists">Artists</a>
+      <a href="#events">Upcoming Events</a>
+      <a href="#portfolio">Events</a>
+      <a href="#shop">Shop</a>
       <a href="#venue">Venue</a>
     </div>
     <div class="footer-col">

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Same guard as index.html: keeps Back/Forward navigation from
+     landing mid-scroll instead of at the top. Keep this in any new
+     event page built from this template. -->
+<script>if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déjeuner en Musique | Culture Events Music &amp; Production</title>
+<meta name="description" content="Déjeuner en Musique — live acoustic lunch sessions every Friday at Café du Vieux Conseil, 12:00 PM – 1:30 PM.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/logo/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/logo/favicon-180.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV (logo only, links back home) ============ -->
+<header class="event-detail-nav">
+  <a href="../index.html" class="event-detail-logo">
+    <img src="../assets/logo/logo-white.png" alt="Culture Events Music and Production">
+  </a>
+</header>
+
+<!-- ============ EVENT HERO: poster stays fixed/static; the black
+     detail panel below scrolls up over it at normal speed, covering
+     it like a curtain ============ -->
+<div class="event-hero-fixed">
+  <img src="../assets/events/dej-main.png" alt="Déjeuner en Musique">
+</div>
+<!-- this poster is much flatter (≈3.8:1) than URF/Slamizik's ≈2.7:1,
+     so the shared spacer ratio is overridden to match its real height -->
+<div class="event-hero-spacer" style="--poster-ratio:.262;"></div>
+
+<!-- ============ EVENT DETAIL ============ -->
+<main class="event-detail">
+  <div class="event-detail-bg"></div>
+  <div class="event-detail-bg-overlay"></div>
+  <div class="event-detail-inner">
+    <h1 class="event-detail-title">DÉJEUNER EN MUSIQUE</h1>
+    <h2 class="event-detail-sub">Lunch, Live &amp; Unplugged</h2>
+
+    <div class="event-detail-body">
+      <p>Déjeuner en Musique returns every Friday at Café du Vieux Conseil, bringing live acoustic performances to your lunch break.</p>
+      <p>From 12:00 PM to 1:30 PM, enjoy great food, a unique atmosphere, and intimate live sessions featuring talented local artists.</p>
+      <p>This month's line-up includes Evans Maurer, Nathaniel L'Étandrie, Roxane ML &amp; Jerry, and Cassie Deborah.</p>
+      <p class="event-detail-meta">Every Friday | 12:00 PM – 1:30 PM | Café du Vieux Conseil</p>
+    </div>
+
+    <a href="#" class="hero-cta event-detail-cta">Book Now</a>
+  </div>
+</main>
+
+<!-- ============ FOOTER / CONTACT (same as home page, all event pages keep this) ============ -->
+<footer id="contact">
+  <div class="footer-top">
+    <h2>Let's create<br>something together.</h2>
+    <a href="mailto:cultureeventsprod@gmail.com" class="footer-cta">cultureeventsprod@gmail.com</a>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-col">
+      <span class="footer-label">Contact</span>
+      <a href="tel:57244549">5724 4549</a>
+      <a href="mailto:cultureeventsprod@gmail.com">cultureeventsprod@gmail.com</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">Sections</span>
+      <a href="../index.html#events">Upcoming Events</a>
+      <a href="../index.html#portfolio">Events</a>
+      <a href="../index.html#shop">Shop</a>
+      <a href="../index.html#venue">Venue</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">Social</span>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <span>© <span id="year"></span> Culture Events Music &amp; Production</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../js/event-detail.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Belt-and-braces alongside the scrollRestoration guard in <head>:
+  // force back to the top on bfcache-restored or history-navigated
+  // page shows, same as the homepage.
+  window.addEventListener('pageshow', (e) => {
+    if(e.persisted){
+      location.reload();
+      return;
+    }
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>

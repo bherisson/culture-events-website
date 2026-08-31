@@ -1,0 +1,952 @@
+/* ===========================================================
+   Culture Events Music & Production — stylesheet
+   =========================================================== */
+
+:root{
+  --black:#0a0a0a;
+  --off-white:#f4f2ee;
+  --grey:#8a8a8a;
+  --accent:#d4a73c; /* swap for brand color once logo colors are known */
+  /* single font stack for the entire site — one constant, referenced
+     everywhere via these variables (sizes/weights are untouched, only
+     the typeface itself is unified) */
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display:var(--font-family);
+  --font-body:var(--font-family);
+  --font-hero:var(--font-family);
+  --nav-h:88px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--black);
+  color:var(--off-white);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+}
+
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+
+.section-head{
+  padding:120px 6vw 60px;
+}
+.section-head h2{
+  font-family:var(--font-display);
+  font-size:clamp(40px,6vw,80px);
+  font-weight:400;
+  letter-spacing:.02em;
+  line-height:.95;
+}
+.section-head p{
+  margin-top:14px;
+  color:var(--grey);
+  font-size:16px;
+  font-weight:300;
+}
+
+/* ===================== LOADER ===================== */
+#loader{
+  position:fixed;
+  inset:0;
+  background:var(--black);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:1;
+  transition:opacity .8s ease .2s;
+}
+.loader-inner{
+  font-family:var(--font-display);
+  font-size:clamp(48px,10vw,120px);
+  letter-spacing:.05em;
+  color:var(--off-white);
+}
+#loader.loader-hide{
+  opacity:0;
+}
+#loader.loader-done{
+  pointer-events:none;
+}
+
+/* ===================== NAV ===================== */
+#site-nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6vw;
+  z-index:500;
+  mix-blend-mode:difference;
+}
+.logo-target{
+  /* invisible placeholder: marks exactly where the animated logo
+     should land once it finishes scrolling into the nav */
+  display:block;
+  height:40px;
+  width:1px;
+  visibility:hidden;
+}
+.nav-links{
+  display:flex;
+  gap:36px;
+  opacity:0;
+  transform:translateY(-10px);
+}
+.nav-links a{
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:500;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-4px;
+  width:0;height:1px;
+  background:var(--off-white);
+  transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%;}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.nav-toggle span{
+  width:26px;height:1px;
+  background:var(--off-white);
+}
+
+#site-nav.nav-visible .nav-links{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .5s ease, transform .5s ease;
+}
+
+/* ===================== HERO ===================== */
+#hero{
+  position:relative;
+  height:100vh;
+  min-height:600px;
+  overflow:hidden;
+}
+/* Video + 8 photos, one shared 3x3 grid (croki layout). At scale:1 the
+   grid divides #hero into 9 equal tiles. Scaled up 3x and centered on
+   the middle tile (transform-origin: center), only the video shows,
+   full-bleed — same look as before. Zooming the whole grid back down
+   (main.js) reveals the other 8 tiles; because they're cells of the
+   very same grid as the video, they're always identically sized and
+   touch edge-to-edge at any zoom level, with no separate positioning
+   math needed. */
+.hero-mosaic{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+}
+.hero-mosaic-grid{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  grid-template-areas:
+    "tl t tr"
+    "l  c  r"
+    "bl b br";
+  transform:scale(3);
+  transform-origin:center center;
+  will-change:transform;
+}
+.mosaic-cell{
+  position:relative;
+  overflow:hidden;
+}
+.mosaic-cell img,
+.mosaic-cell video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  /* visible immediately once the loader clears — no scroll-gated fade-in */
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  /* lighter than before so the video actually reads through */
+  background:linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.5) 100%);
+  z-index:2;
+}
+/* Logo starts pinned bottom-left on landing (still travels up to dock in
+   the nav on scroll — main.js just measures wherever it currently sits,
+   so moving its starting spot needs no JS changes). */
+.hero-logo-wrap{
+  position:absolute;
+  left:6vw;
+  bottom:14vh;
+  z-index:3;
+  display:flex;
+  align-items:center;
+}
+#hero-logo-img{
+  height:clamp(180px,26vw,380px);
+  width:auto;
+  z-index:600; /* stays above nav (500) whether it's mid-flight or docked */
+  cursor:pointer;
+  will-change:transform;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:36px;left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--off-white);
+  opacity:.7;
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:var(--off-white);
+  overflow:hidden;
+}
+.scroll-line::after{
+  content:'';
+  display:block;
+  width:100%;height:100%;
+  background:var(--accent);
+  transform:translateY(-100%);
+  animation:scrollLine 2s infinite ease-in-out;
+}
+@keyframes scrollLine{
+  0%{transform:translateY(-100%);}
+  50%{transform:translateY(0);}
+  100%{transform:translateY(100%);}
+}
+
+/* Headline — pinned bottom-right on landing, mirroring the logo's
+   bottom-left spot. Stays put the whole time; it never travels, it just
+   blurs and fades away early in the scroll (main.js) once you start
+   scrolling, well before the logo finishes docking. */
+.hero-headline{
+  position:absolute;
+  right:6vw;
+  bottom:14vh;
+  z-index:3;
+  max-width:90vw; /* no fixed cap at this type scale — box grows leftward from the right edge as needed */
+  text-align:left;
+  font-family:var(--font-family);
+  /* 96px is the reference/desktop size — clamped so it scales down
+     instead of overflowing on narrower screens */
+  font-size:clamp(32px, 7vw, 96px);
+  font-weight:300;
+  line-height:0.95;
+  letter-spacing:-0.05em;
+  color:var(--off-white);
+  filter:blur(0px);
+}
+.hero-headline .hl-bold{
+  font-weight:700;
+  color:var(--grey);
+}
+
+/* Body copy — its own layer, dead-center on screen, large and bold.
+   Hidden on landing, fades up mid-scroll, fades out again as Events
+   comes into view (main.js). */
+.hero-body-wrap{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  padding:0 8vw;
+  pointer-events:none;
+}
+#hero-body{
+  max-width:720px;
+  text-align:center;
+  font-family:var(--font-family);
+  /* 32px is the reference/desktop size — clamped so it scales down
+     instead of overflowing on narrower screens */
+  font-size:clamp(20px, 4vw, 32px);
+  font-weight:400;
+  line-height:1.12;
+  letter-spacing:-0.03em;
+  /* hidden by default (not just via JS) so there's no flash of visible
+     text while the loader is fading out — JS only reveals it on scroll */
+  opacity:0;
+  color:var(--off-white);
+}
+/* "About Us" button — styled after the reference (bold caps in a
+   rounded pill), but in a translucent grey instead of solid yellow to
+   match the site's dark theme. Fades in/out with the body copy above. */
+.hero-cta{
+  pointer-events:auto;
+  display:inline-block;
+  padding:18px 44px;
+  border-radius:14px;
+  background:rgba(138,138,138,0.18);
+  border:1px solid rgba(244,242,238,0.22);
+  backdrop-filter:blur(6px);
+  color:var(--off-white);
+  font-family:var(--font-family);
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-align:center;
+  opacity:0;
+  transition:background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.hero-cta:hover{
+  background:rgba(138,138,138,0.3);
+  border-color:rgba(244,242,238,0.45);
+  transform:translateY(-2px);
+}
+
+/* ===================== SECTION BACKGROUND PHOTOS ===================== */
+/* Shared by #events / #portfolio / #shop: a full-bleed photo behind the
+   section (oversized via scale so scroll-driven parallax never exposes an
+   edge), a dark gradient overlay on top for legibility, then the section's
+   own head/grid content above both — same layered pattern as venue-bg. */
+#events, #portfolio, #shop{
+  position:relative;
+  overflow:hidden;
+}
+.section-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.15);
+  will-change:transform;
+}
+.section-bg-overlay{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  /* lighter than the venue overlay through the middle — needs to stay
+     visible behind transparent cards for the whole section, not just
+     fade in briefly, so it can't crush the photo down to near-black or
+     the parallax effect becomes invisible. But it goes fully opaque
+     right at the top/bottom edges, so the photo dissolves into solid
+     black exactly where this section meets the next one instead of
+     cutting hard from one photo straight into another. */
+  background:linear-gradient(180deg,
+    rgba(10,10,10,1) 0%,
+    rgba(10,10,10,.35) 10%,
+    rgba(10,10,10,.5) 50%,
+    rgba(10,10,10,.62) 90%,
+    rgba(10,10,10,1) 100%
+  );
+}
+#events .section-head, #portfolio .section-head, #shop .section-head,
+.events-row, .portfolio-grid, .merch-row{
+  position:relative;
+  z-index:2;
+}
+
+/* ===================== EVENTS ===================== */
+.events-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(0,0,0,.25);
+  padding:0 6vw 120px;
+}
+.event-card{
+  /* transparent (was solid black) — this is what was hiding the
+     parallax photo behind everything but the thumbnail image itself */
+  background:transparent;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .5s ease;
+}
+.event-media{
+  position:relative;
+  aspect-ratio:1/1; /* smaller, near-square box — shows the whole flyer, no heavy cropping */
+  overflow:hidden;
+}
+.event-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s ease, filter .6s ease;
+}
+.event-card:hover .event-media img{
+  transform:scale(1.05);
+}
+.event-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0);
+  transition:background .35s ease;
+  z-index:1;
+}
+.event-card:hover .event-media::after{
+  background:rgba(0,0,0,.45);
+}
+.event-cta{
+  position:absolute;
+  top:50%;left:50%;
+  z-index:2;
+  padding:14px 30px;
+  font-size:11px;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%) translateY(8px);
+  transition:opacity .35s ease, transform .35s ease, background .3s ease, border-color .3s ease;
+}
+.event-card:hover .event-cta{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,-50%) translateY(0);
+}
+.event-info{
+  position:relative;
+  z-index:2;
+  padding:20px 22px 28px;
+  /* now sitting directly over the moving parallax photo (card bg is
+     transparent), so it needs its own dark backing for legibility */
+  background:rgba(10,10,10,.6);
+  backdrop-filter:blur(3px);
+}
+.event-date{
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.event-info h3{
+  font-family:var(--font-display);
+  font-size:26px;
+  font-weight:400;
+  margin:10px 0 8px;
+  text-transform:uppercase;
+}
+.event-info p{
+  font-size:13px;
+  color:var(--grey);
+  font-weight:300;
+  line-height:1.5;
+}
+
+/* ===================== PORTFOLIO ===================== */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(0,0,0,.25);
+  padding:0 6vw 120px;
+}
+.portfolio-item{
+  display:flex;
+  flex-direction:column;
+  /* transparent (was solid black) — same fix as .event-card */
+  background:transparent;
+}
+.portfolio-media{
+  position:relative;
+  aspect-ratio:1/1; /* smaller, near-square box — shows the whole photo, no heavy cropping */
+  overflow:hidden;
+}
+.portfolio-media img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:opacity .6s ease, transform .6s ease, filter .6s ease;
+  filter:grayscale(.4) brightness(.75);
+}
+.portfolio-media img.thumb{
+  opacity:1;
+}
+.portfolio-media img.hover{
+  opacity:0;
+}
+.portfolio-item:hover .portfolio-media img.thumb{
+  opacity:0;
+}
+.portfolio-item:hover .portfolio-media img.hover{
+  opacity:1;
+  transform:scale(1.05);
+  filter:grayscale(0) brightness(.9);
+}
+.portfolio-caption{
+  position:relative;
+  z-index:2;
+  padding:14px 4px 4px;
+  /* now sitting directly over the moving parallax photo — small dark
+     backing behind just the text so it stays readable */
+  background:rgba(10,10,10,.55);
+  backdrop-filter:blur(3px);
+}
+.portfolio-caption span{
+  font-family:var(--font-display);
+  font-size:20px;
+  text-transform:uppercase;
+}
+
+/* ===================== SHOP / MERCH ===================== */
+.merch-row{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:rgba(0,0,0,.25);
+  padding:0 6vw 140px;
+}
+.merch-card{
+  /* transparent (was solid black) — same fix as .event-card. Doesn't
+     show much either way since the product image covers the full
+     card, but keeps this section consistent with the other two. */
+  background:transparent;
+  position:relative;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  display:block;
+}
+.merch-card img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+.merch-card:hover img{
+  transform:scale(1.05);
+}
+.merch-info{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  background:linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,0));
+}
+.merch-info span{
+  font-family:var(--font-display);
+  font-size:17px;
+  letter-spacing:.02em;
+  color:#fff;
+}
+.merch-info small{
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* ===================== VENUE: black-screen transition ===================== */
+#venue{
+  position:relative;
+  height:100vh;
+  min-height:600px;
+  overflow:hidden;
+  background:var(--black);
+}
+.venue-bg{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background-image:url('../assets/venue/cdvc-background.jpg');
+  background-size:cover;
+  background-position:center;
+}
+.venue-overlay{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.85) 100%);
+  opacity:0; /* fades in as the blinds open, in main.js */
+}
+/* the black "blinds" — a full-screen stack of strips that slide apart to
+   reveal the venue photo underneath, in place of Volt's green-screen wipe */
+.venue-blinds{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  /* the strips visually slide away once opened, but this container still
+     sits ABOVE the cards/button (z-index 5 vs 4) and was silently
+     swallowing every hover/click on them even after the wipe finished */
+  pointer-events:none;
+}
+.blind{
+  flex:1 1 auto;
+  background:var(--black);
+}
+.venue-intro-title{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:var(--font-hero);
+  font-weight:700;
+  font-size:clamp(36px,6vw,76px);
+  line-height:1.15;
+  color:var(--off-white);
+  pointer-events:none;
+}
+.venue-copy{
+  position:relative;
+  z-index:4;
+  height:100%;
+  max-width:1320px;
+  width:100%;
+  margin:0 auto;
+  padding:0 6vw;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  text-align:center;
+  opacity:0; /* fades in after the reveal, in main.js */
+}
+.venue-headline{
+  font-family:var(--font-display);
+  font-size:clamp(26px,4vw,64px);
+  font-weight:400;
+  text-transform:uppercase;
+  white-space:nowrap; /* keep it on one line — shrinks with the clamp instead of wrapping */
+}
+.venue-sub{
+  font-size:clamp(20px,2.4vw,30px);
+  color:var(--off-white);
+  line-height:1.4;
+}
+
+/* cards fade in one by one (staggered in main.js), sitting right below
+   the sub-headline, inside the same pinned viewport */
+.venue-cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  width:100%;
+}
+.venue-card{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:var(--black);
+  opacity:0; /* revealed one-by-one via main.js */
+}
+.venue-card-media{
+  position:absolute;
+  inset:0;
+}
+.venue-card-media img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:opacity .6s ease, transform .6s ease, filter .6s ease;
+  filter:brightness(.6);
+}
+.venue-card-media img.thumb{ opacity:1; }
+.venue-card-media img.hover{ opacity:0; }
+.venue-card:hover .venue-card-media img.thumb{ opacity:0; }
+.venue-card:hover .venue-card-media img.hover{
+  /* bright and clear — this is the point of the hover, not dimmed like before */
+  opacity:1;
+  transform:scale(1.06);
+  filter:brightness(.95);
+}
+/* caption is just a small label pinned to the bottom now — no more
+   text swap on hover, so the hover photo itself stays the focus */
+.venue-card-caption{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+  pointer-events:none;
+}
+.venue-card-caption .label{
+  font-family:var(--font-display);
+  font-size:clamp(13px,1.6vw,17px);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+
+/* ===================== FOOTER / CONTACT ===================== */
+#contact{
+  position:relative;
+  z-index:1;
+  background:var(--black);
+  padding:120px 6vw 40px;
+  border-top:1px solid #1a1a1a;
+}
+.footer-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:30px;
+  padding-bottom:80px;
+}
+.footer-top h2{
+  font-family:var(--font-display);
+  font-size:clamp(32px,6vw,72px);
+  font-weight:400;
+  line-height:1;
+}
+.footer-cta{
+  font-size:18px;
+  border-bottom:1px solid var(--off-white);
+  padding-bottom:4px;
+}
+.footer-bottom{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  padding-bottom:60px;
+  border-bottom:1px solid #1a1a1a;
+}
+.footer-col{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.footer-label{
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--grey);
+  margin-bottom:8px;
+}
+.footer-col a{
+  font-size:14px;
+  color:var(--off-white);
+  font-weight:300;
+}
+.footer-col a:hover{color:var(--accent);}
+.footer-legal{
+  padding-top:24px;
+  font-size:12px;
+  color:var(--grey);
+}
+
+/* ===================== EVENT DETAIL PAGE ===================== */
+/* Standalone template used by individual event pages (e.g.
+   event/underground-rock-festival.html). Reuses the site's colors,
+   fonts and .hero-cta button so it stays visually consistent with
+   the main page. Has its own minimal header (logo only, no nav
+   links) — no dependency on js/main.js (wired to homepage-only
+   elements) and no external animation library needed either; the
+   poster-reveal effect below is pure CSS. */
+.event-detail-nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  padding:0 6vw;
+  z-index:500;
+  mix-blend-mode:difference;
+}
+.event-detail-logo img{
+  height:34px;
+  width:auto;
+}
+
+/* --- Poster stays glued to the viewport (position:fixed = doesn't
+   scroll at all) while the black copy panel below it is a normal,
+   in-flow block that scrolls up at the usual 1x speed — so it slides
+   up over the static poster and covers it, like a curtain closing.
+   The spacer reserves the exact amount of scroll room the poster
+   needs to be fully visible before the panel starts creeping over
+   it (sized in vw to track the poster's own width-based height). --- */
+.event-hero-fixed{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:0;
+  display:flex;
+  justify-content:center;
+  padding-top:var(--nav-h);
+  pointer-events:none;
+}
+.event-hero-fixed img{
+  width:100%;
+  height:auto;
+  max-height:80vh;
+  display:block;
+}
+.event-hero-spacer{
+  /* --poster-ratio = poster height/width (e.g. 444/1200 = .37 for the
+     URF and Slamizik posters). Override it inline per page — e.g.
+     style="--poster-ratio:.262" — when a poster has a different
+     aspect ratio (Déjeuner en Musique's banner is much flatter), so
+     the spacer always matches how tall that specific poster actually
+     renders instead of leaving a gap or cutting it off. */
+  --poster-ratio: .37;
+  height:calc(var(--nav-h) + (100vw * var(--poster-ratio)) + 20px);
+}
+
+.event-detail{
+  position:relative;
+  z-index:1;
+  background:var(--black);
+  padding:32px 6vw 100px;
+  overflow:hidden;
+}
+/* full-bleed photo behind all the detail text — same layered pattern as
+   the homepage sections (photo + dark overlay + content on top), just
+   with its own darker overlay since this is a long stretch of body copy
+   that needs to stay legible the whole way down, not just small
+   captions over a grid of images. Zoomed on scroll in js/event-detail.js
+   (these standalone pages don't load the homepage's main.js). */
+.event-detail-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:url('../assets/backgrounds/back-events.jpg');
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.15);
+  will-change:transform;
+}
+.event-detail-bg-overlay{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(180deg,
+    rgba(10,10,10,1) 0%,
+    rgba(10,10,10,.8) 8%,
+    rgba(10,10,10,.82) 50%,
+    rgba(10,10,10,.85) 92%,
+    rgba(10,10,10,1) 100%
+  );
+}
+.event-detail-inner{
+  position:relative;
+  z-index:2;
+  max-width:820px;
+  margin:0 auto;
+}
+.event-detail-title{
+  font-family:var(--font-display);
+  font-size:clamp(32px,5.2vw,72px);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:.01em;
+}
+.event-detail-sub{
+  margin-top:18px;
+  font-family:var(--font-display);
+  font-size:clamp(18px,2.4vw,28px);
+  font-weight:400;
+  color:var(--accent);
+}
+.event-detail-body{
+  margin-top:36px;
+  max-width:640px;
+}
+.event-detail-body p{
+  font-size:16px;
+  font-weight:300;
+  line-height:1.7;
+  color:var(--grey);
+  margin-bottom:18px;
+}
+/* shared "key fact" line style — venue name, date/time, anything that
+   should stand out from the grey body copy above it */
+.event-detail-meta{
+  color:var(--off-white) !important;
+  font-weight:500 !important;
+  letter-spacing:.04em;
+}
+.event-detail-cta{
+  margin-top:20px;
+  opacity:1;
+}
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:1000px){
+  .events-row{grid-template-columns:repeat(2,1fr);}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .merch-row{grid-template-columns:repeat(3,1fr);}
+  .venue-cards{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:700px){
+  /* bottom-left logo + bottom-right headline get tight on phones —
+     move the headline up top so nothing overlaps or overflows */
+  .hero-logo-wrap{ bottom:20vh; }
+  .hero-headline{
+    left:6vw;
+    right:6vw;
+    bottom:auto;
+    top:12vh;
+    max-width:100%;
+  }
+}
+@media (max-width:640px){
+  .nav-links{
+    display:flex;
+    position:fixed;
+    top:var(--nav-h);left:0;right:0;
+    flex-direction:column;
+    gap:0;
+    background:var(--black);
+    transform:translateY(-110%);
+    transition:transform .4s ease;
+    padding:10px 6vw 20px;
+  }
+  .nav-links a{padding:14px 0;border-bottom:1px solid #1a1a1a;}
+  .nav-links.nav-open{transform:translateY(0);}
+  .nav-toggle{display:flex;}
+  .events-row{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .merch-row{grid-template-columns:repeat(2,1fr);}
+  /* stays 2 columns (not 1) even on phones — the venue section is
+     pinned at 100vh, so 4 stacked rows would overflow the screen */
+  .venue-cards{grid-template-columns:repeat(2,1fr); gap:4px;}
+  .venue-headline{font-size:22px;}
+  .venue-sub{font-size:16px;}
+  .footer-bottom{grid-template-columns:1fr;}
+  .event-detail{padding:24px 6vw 80px;}
+}
